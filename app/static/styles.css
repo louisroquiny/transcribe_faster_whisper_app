@@ -1,0 +1,32 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { width: min(980px, calc(100% - 32px)); margin: 48px auto; }
+.hero { margin-bottom: 24px; }
+.eyebrow { color: #52627a; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; }
+h1 { font-size: clamp(32px, 6vw, 56px); margin: 0 0 8px; }
+.hero p:last-child { color: #52627a; font-size: 18px; max-width: 720px; }
+.card { background: white; border: 1px solid #e5eaf2; border-radius: 24px; padding: 24px; box-shadow: 0 20px 60px rgba(23, 32, 51, .08); margin-bottom: 20px; }
+.drop-zone { display: grid; place-items: center; gap: 8px; min-height: 220px; border: 2px dashed #aeb9c9; border-radius: 20px; cursor: pointer; background: #f9fbfe; text-align: center; padding: 24px; transition: .2s ease; }
+.drop-zone.dragover { border-color: #395bdb; background: #eef3ff; }
+.drop-zone input { display: none; }
+.drop-title { font-size: 24px; font-weight: 800; }
+.drop-subtitle { color: #65758f; }
+#file-name { margin-top: 8px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+label { font-weight: 700; color: #334155; }
+input, select { width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid #d5dce8; border-radius: 12px; font: inherit; }
+button, .download-link { border: 0; border-radius: 14px; padding: 13px 18px; background: #172033; color: white; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+button:disabled { opacity: .6; cursor: wait; }
+.status-row, .meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.progress { height: 16px; background: #e8edf5; border-radius: 999px; overflow: hidden; margin: 16px 0; }
+#progress-bar { height: 100%; width: 0%; background: #172033; transition: width .3s ease; }
+.meta { color: #52627a; }
+.downloads { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.error { color: #b42318; background: #fff1f0; padding: 12px; border-radius: 12px; }
+.hidden { display: none; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }

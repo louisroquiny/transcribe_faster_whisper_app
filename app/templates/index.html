@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transcription Faster Whisper</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Faster Whisper local</p>
+      <h1>Transcrire une vidéo</h1>
+      <p>Glisse-dépose une vidéo, suis la progression, puis télécharge la transcription au format voulu.</p>
+    </section>
+
+    <section class="card">
+      <form id="upload-form">
+        <label id="drop-zone" class="drop-zone">
+          <input id="file-input" type="file" name="file" accept="audio/*,video/*" required />
+          <span class="drop-title">Dépose ta vidéo ici</span>
+          <span class="drop-subtitle">ou clique pour sélectionner un fichier</span>
+          <strong id="file-name"></strong>
+        </label>
+
+        <div class="grid">
+          <label>Modèle
+            <input name="model" value="turbo" />
+          </label>
+          <label>Chunks, minutes
+            <input name="chunk_minutes" type="number" min="1" value="15" />
+          </label>
+          <label>Device
+            <select name="device">
+              <option value="cpu">CPU</option>
+              <option value="cuda">CUDA</option>
+              <option value="auto">Auto</option>
+            </select>
+          </label>
+          <label>Compute type
+            <input name="compute_type" value="int8" />
+          </label>
+        </div>
+
+        <button id="start-button" type="submit">Lancer la transcription</button>
+      </form>
+    </section>
+
+    <section id="progress-card" class="card hidden">
+      <div class="status-row">
+        <strong id="status-label">En attente</strong>
+        <span id="percent-label">0%</span>
+      </div>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <div class="meta">
+        <span>Étape : <strong id="step-label">-</strong></span>
+        <span>Écoulé : <strong id="elapsed-label">0:00:00</strong></span>
+        <span>Restant : <strong id="eta-label">?</strong></span>
+      </div>
+      <p id="error-box" class="error hidden"></p>
+      <div id="downloads" class="downloads hidden"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
